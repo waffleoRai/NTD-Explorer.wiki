@@ -77,5 +77,6 @@ As I know more about older systems, I will add additional decryption routines. H
 
 ## Sources
 
-Nocash GBATEK Document [http://problemkaputt.de/gbatek.htm]
-DSiBrew [https://dsibrew.org/wiki/Main_Page]
+[Nocash GBATEK Document](http://problemkaputt.de/gbatek.htm)
+
+[DSiBrew](https://dsibrew.org/wiki/Main_Page)
