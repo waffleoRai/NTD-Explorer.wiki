@@ -1,0 +1,1 @@
+(Quick walkthrough of how NTDExplorer visualizes the file system of an NDS or DSi ROM)
