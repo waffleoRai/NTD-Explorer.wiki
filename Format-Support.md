@@ -94,5 +94,18 @@ Marked with "WAV" icon.
 ### Sound Sequence
 Marked with "SEQ" icon.
 
+| Type | Common Ext | Console(s) | Playback | To MIDI | Write/Encode | Auto Detect |
+| --- | --- | --- | --- | --- | --- | --- |
+| _PlayStation 1 Sound SEQ_ | .seq, .seqp | PSX | Yes | Yes | Yes | Yes |
+| _GameCube Jaiseq_ | .jaiseq | DOL | _Yes_ | _Yes_ | _No_ | _Yes_ |
+| Nitro Composer Sequence | .sseq | NTR, TWL | Mostly | Mostly | No | Yes |
+| _Binary Revolution Sequence_ | .brseq, .rseq | RVL | Mostly | Mostly | No | Yes |
+
 ### Soundbank
 Marked with "BNK" icon.
+
+| Type | Common Ext | Console(s) | Structure | Playback | To SF2 | Write/Encode | Auto Detect |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| _PlayStation 1 VAB Soundbank_ | .vab, .vh/.vb, .vabp | PSX | 1 Level w/ reg | Yes | Mostly | No | Yes |
+| Nitro Composer Soundbank | .sbnk | NTR, TWL | Tree | Yes | Mostly | No | Yes |
+| _Binary Revolution Soundbank_ | .brbnk, .rbnk | RVL | Tree | Yes | Mostly | No | Yes |
