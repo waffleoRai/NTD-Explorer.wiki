@@ -99,6 +99,7 @@ Marked with "SEQ" icon.
 | _PlayStation 1 Sound SEQ_ | .seq, .seqp | PSX | Yes | Yes | Yes | Yes |
 | _GameCube Jaiseq_ | .jaiseq | DOL | _Yes_ | _Yes_ | _No_ | _Yes_ |
 | Nitro Composer Sequence | .sseq | NTR, TWL | Mostly | Mostly | No | Yes |
+| _ChunSoft SMD Sequence_ | .smd | NTR | _Yes_ | Yes | No | Yes |
 | _Binary Revolution Sequence_ | .brseq, .rseq | RVL | Mostly | Mostly | No | Yes |
 
 ### Soundbank
