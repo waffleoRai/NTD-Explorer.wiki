@@ -18,15 +18,31 @@ Rows in _italic_ are planned/partially implemented formats and not fully availab
 
 ## Compression Schemes
 
+| Type | Family | Common Ext | Console(s) | Decode | Encode |
+| --- | --- | --- | --- | --- | --- |
+| DS Run Length Encoding | RLE | (Unmarked) | NTR, TWL | Yes | No |
+| Nintendo Yaz0/LZ | LZSS | .lz, .yaz, .szs, .carc | NTR, TWL, DOL, RVL | Yes | Yes |
+
 ## Archive Types
 
 | Type | Common Ext | Console(s) | Mount to Tree | Write |
 | --- | --- | --- | --- | --- |
+| _GameCube RARC Archive_ | .rarc, .arc | DOL, RVL | _Yes_ | No |
 | Nitro Binary Archive | .narc, .carc, .arc | NTR, TWL | Yes | No |
+| _Wii "U8" Archive_ | .arc | RVL | _Yes_ | No |
 
 ## Binary Code Types
 
 ### Main Executable
+
+| Type | Common Ext | Arc Family | Console(s) | Header Parse | Disassembly |
+| --- | --- | --- | --- | --- | --- |
+| _PlayStation 1 Executable_ | .##, .psxexe | MIPS | PSX | Yes | Yes |
+| NDS ARM9 Executable | .arm9 | ARM | NTR, TWL | N/A | No |
+| NDS ARM7 Executable | .arm7 | ARM | NTR, TWL | N/A | No |
+| DSi ARM9i Executable | .arm9i | ARM | TWL | N/A | No |
+| DSi ARM7i Executable | .arm7i | ARM | TWL | N/A | No |
+| _Dolphin Executable_ | .dol | PowerPC | DOL, RVL, WUP | _No_ | _No_ |
 
 ### Code Library
 
