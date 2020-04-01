@@ -1,0 +1,78 @@
+# NTD Explorer - Encryption/Key Guide
+Here is the list of keys that NTDExplorer currently recognizes (though some are not implemented) for decrypting secure regions of game ROM images.
+
+## Nintendo DS/DSi
+NDS/DSi ROM images can be dumped either via hardmod for the ECE competent (ie. not me) or via a homebrewed 3DS using gm9. Resulting images are mostly plaintext, and if one was only interested in mining the filesystem for assets, DS/DSi encryption is probably a nonissue.
+The most common regions to be encrypted on a DS/DSi ROM are parts or all of the ARM9, ARM9i, and sometimes ARM7i executables. If you wanted to disassemble the game code or boot routine, then this could be an issue.
+
+### DS Blowfish Encryption
+DS ROMs contain a "secure area" at 0x4000 - 0x7FFF IF that region contains the ARM9 entry code (ie. the file that NTDExplorer calls "main.arm9"). 
+Now, this entire region is encrypted for transfer to the DS system when the game boots, but my understanding is that when sitting on the ROM only the first 2kb are encrypted? (see http://problemkaputt.de/gbatek.htm#dscartridgesecurearea)
+I also haven't studied the DS cart boot procedure that closely, so I don't know that main.arm9 is copied to memory and read as code exactly as is or if there's some shenanigans going on. However, if you're in a position where disassembled DS code is meaningful to you, you probably already know a lot about the DS and what you are looking for. That said, I am extremely happy to take corrections to this documentation and make improvements to the program.
+
+**-- Key --**
+
+```
+DS Mode - ntr_blowfish
+DSi Mode - twl_blowfish
+```
+
+These keys are `0x1048 bytes` (4168 bytes).
+They can be found on the BIOS of your DS or DSi. I'm looking into where to find them on the 3DS. They can be dumped via hardmod or probably using gm9 on a homebrewed 3DS.
+
+According to nocash...
+
+ntr_blowfish location:
+```
+DS/DS Lite -- ARM7 ROM (0x00000030 - 0x00001077)
+DSi/DSiXL  -- ARM9 ROM (0xFFFF99A0 - 0xFFFFA9E7)
+```
+
+twl_blowfish location:
+```
+DSi/DSiXL  -- ARM7 ROM (0x0000C6D0 - 0x0000D717)
+```
+
+**-- NTDExplorer Implementation --**
+
+_Incomplete_
+
+There's an encryption definition in the NDS class with a skeleton decryption routine (that will probably be deleted and rewritten completely in a new class), but currently both NTDExplorer and the NDS ROM parser ignore it completely. In other words, DS Blowfish is NOT automatically detected by NTDExplorer - if you wish to examine main.arm9, you have to know whether it is there, extract main.arm9, and run it through another program that can do the full decryption.
+
+It will however recognize and save `ntr_blowfish` and `twl_blowfish` if provided by user.
+
+### DSi Modcrypt
+DSi cartridges can also have up to 2 regions covered by an additional AES-CTR encryption scheme termed "Modcrypt".
+Fortunately, it seems that Modcrypt does not require a BIOS/firmware key to unlock. All keys and IVs (initialization vectors) are derived from data on the cart.
+
+**-- NTDExplorer Implementation --**
+
+_Incomplete_
+
+The encryption definition is applied to main.arm9i, main.arm7i, or any other files on a ROM covered by either modcrypt region. The AES-CTR encryption/decryption routine (in DSModcrypt.java) appears to work accurately. However, I am still having difficulty getting the key to generate correctly. The key pair is derived from an image, but it isn't entirely clear to me how the key pair is combined into a single key to use for AES. 
+
+As such, if you are interested in disassembling DSi code sitting behind a layer of modcrypt decryption, right now my suggestion is to extract the file of interest (probably main.arm9i) and run it through a tool that can decrypt modcrypt. Then please tell me what that tool is because I would like to look at its code to see wtf they did to get the key.
+
+### DSi Additional AES (SD Card)
+
+## Nintendo Wii
+
+## Nintendo 3DS
+
+## Nintendo Wii U
+
+## Nintendo Switch
+
+## What about other consoles?
+As I know more about older systems, I will add additional decryption routines. However, encryption is far less common in older consoles. Though encrypted files and regions can certainly pop up in individual games, disc/cart/BIOS encryption isn't generally standard. That is, if you have a dumped game image, the version you have is probably either already plaintext or simply compressed and doesn't require a key from the system.
+
+## Key List
+
+| NTDEx Key Name | Description | Size | SHA1 Hash |
+| --- | --- | --- | --- |
+| ntr_blowfish | DS Blowfish Key - Decrypts first 2kb of main.arm9 | 0x1048 | - |
+| twl_blowfish | DSi Blowfish Key - Decrypts first 2kb of main.arm9 | 0x1048 | - |
+| rvl_disc_common | Wii Common Disk Key - Decrypts Wii Disc Partitions | 0x10 | - |
+
+
+## Sources
