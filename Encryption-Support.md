@@ -1,6 +1,8 @@
 # NTD Explorer - Encryption/Key Guide
 Here is the list of keys that NTDExplorer currently recognizes (though some are not implemented) for decrypting secure regions of game ROM images.
 
+The keys are NOT included with the Java package. You must obtain each key yourself, by dumping from a console you legally own, and load the data into the Explorer.
+
 ## Nintendo DS/DSi
 NDS/DSi ROM images can be dumped either via hardmod for the ECE competent (ie. not me) or via a homebrewed 3DS using gm9. Resulting images are mostly plaintext, and if one was only interested in mining the filesystem for assets, DS/DSi encryption is probably a nonissue.
 The most common regions to be encrypted on a DS/DSi ROM are parts or all of the ARM9, ARM9i, and sometimes ARM7i executables. If you wanted to disassemble the game code or boot routine, then this could be an issue.
