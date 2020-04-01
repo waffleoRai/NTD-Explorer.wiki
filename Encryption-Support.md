@@ -49,7 +49,7 @@ Fortunately, it seems that Modcrypt does not require a BIOS/firmware key to unlo
 
 _Incomplete_
 
-The encryption definition is applied to main.arm9i, main.arm7i, or any other files on a ROM covered by either modcrypt region. The AES-CTR encryption/decryption routine (in DSModcrypt.java) appears to work accurately. However, I am still having difficulty getting the key to generate correctly. The key pair is derived from an image, but it isn't entirely clear to me how the key pair is combined into a single key to use for AES. 
+The encryption definition is applied to main.arm9i, main.arm7i, or theoretically any other files on a ROM covered by either modcrypt region. The AES-CTR encryption/decryption routine (in DSModcrypt.java) appears to work accurately. However, I am still having difficulty getting the key to generate correctly. The key pair is derived from data on the cart, but it isn't entirely clear to me how the key pair is combined into a single key to use for AES. 
 
 As such, if you are interested in disassembling DSi code sitting behind a layer of modcrypt decryption, right now my suggestion is to extract the file of interest (probably main.arm9i) and run it through a tool that can decrypt modcrypt. Then please tell me what that tool is because I would like to look at its code to see wtf they did to get the key.
 
@@ -71,8 +71,11 @@ As I know more about older systems, I will add additional decryption routines. H
 | NTDEx Key Name | Description | Size | SHA1 Hash |
 | --- | --- | --- | --- |
 | ntr_blowfish | DS Blowfish Key - Decrypts first 2kb of main.arm9 | 0x1048 | - |
-| twl_blowfish | DSi Blowfish Key - Decrypts first 2kb of main.arm9 | 0x1048 | - |
+| twl_blowfish | DSi Blowfish Key - Decrypts first 2kb of main.arm9i | 0x1048 | - |
 | rvl_disc_common | Wii Common Disk Key - Decrypts Wii Disc Partitions | 0x10 | - |
 
 
 ## Sources
+
+Nocash GBATEK Document [http://problemkaputt.de/gbatek.htm]
+DSiBrew [https://dsibrew.org/wiki/Main_Page]
