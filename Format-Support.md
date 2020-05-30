@@ -99,7 +99,7 @@ Marked with "SEQ" icon.
 | _PlayStation 1 Sound SEQ_ | .seq, .seqp | PSX | Yes | Yes | Yes | Yes |
 | _GameCube Jaiseq_ | .jaiseq | DOL | _Yes_ | _Yes_ | _No_ | _Yes_ |
 | Nitro Composer Sequence | .sseq | NTR, TWL | Mostly | Mostly | No | Yes |
-| _Procyon SMD Sequence_ | .smd | NTR | Yes | Yes | No | Yes |
+| Procyon SMD Sequence | .smd | NTR | Yes | Yes | No | Yes |
 | _Binary Revolution Sequence_ | .brseq, .rseq | RVL | Mostly | Mostly | No | Yes |
 
 ### Soundbank
@@ -109,5 +109,5 @@ Marked with "BNK" icon.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | _PlayStation 1 VAB Soundbank_ | .vab, .vh/.vb, .vabp | PSX | 1 Level w/ reg | Yes | Mostly | No | Yes |
 | Nitro Composer Soundbank | .sbnk | NTR, TWL | Tree | Yes | Mostly | No | Yes |
-| Procyon Soundwavebank | .swd | NTR | 1 Level w/reg | Yes | Mostly | No | Yes |
+| Procyon Soundbank/Wave Archive | .swd | NTR | 1 Level w/reg | Yes | Mostly | No | Yes |
 | _Binary Revolution Soundbank_ | .brbnk, .rbnk | RVL | Tree | Yes | Mostly | No | Yes |
