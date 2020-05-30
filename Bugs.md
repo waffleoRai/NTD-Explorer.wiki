@@ -36,6 +36,9 @@ Bugs specific to reading, converting, or writing specific file types.
 ## Conversion
 - SWD -> SF2 outputs have weird pan values for some reason.
 
+## View
+- SDAT players are mounted to tree. These are not files, so perhaps shouldn't mount.
+
 # Seq Playback
 Bugs specific to the music synthesizer. There are many.
 
