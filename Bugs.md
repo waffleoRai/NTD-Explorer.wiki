@@ -48,6 +48,7 @@ Bugs specific to the music synthesizer. There are many.
 - Some pitch bend instructions, especially set before start of notes, are ignored. Test case: NTR-APHE-USA (KYOUKOKU)
 - Issues with rapid notes getting eaten. Receiving double note-on warnings. Test case: NTR-APHE-USA (TENKUU_01), rapid high percussion near end is not playing.
 - Volume balance issues. Some instruments sound far too loud (particularly bass), some far too quiet.
+- Many instructions have not been implemented yet. Modulator and ADSR change instructions queued, others TBD.
 
 ## SMD
 - Tempo changes seem to really mess up the pacing. Test case: NTR-YFTE-USA (TAKITSUBO) 
