@@ -15,6 +15,7 @@ Issues with the main part of the program.
 Issues with the GUI or Swing. 
 
 ## General
+- If a type-specific file preview fails, should default to hex preview.
 - Open window should spawn higher up. I hate it going off the screen and hanging off the corner of the main form.
 
 ## Sequence Player
