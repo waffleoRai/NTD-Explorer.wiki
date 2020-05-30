@@ -34,6 +34,7 @@ Bugs specific to reading, converting, or writing specific file types.
 
 ## Parsers
 - Some SDAT files can't be read. Likely compression or internal indexing variation.
+- NARCs with only the GMIF compressed not tested
 
 ## Conversion
 - SWD -> SF2 outputs have weird pan values for some reason.
