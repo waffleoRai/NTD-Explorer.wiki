@@ -26,6 +26,7 @@ Issues with the GUI or Swing.
 ## Preview Panels
 - Soundbank keyboard should be weighted less on resize.
 - Soundbank keyboard has serious lag between key down on GUI and playback of note.
+- SF2 export buttons don't do anything for SWD files (possibly all banks)
 
 # File Types
 Bugs specific to reading, converting, or writing specific file types.
