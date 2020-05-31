@@ -42,6 +42,9 @@ Bugs specific to reading, converting, or writing specific file types.
 ## View
 - SDAT players are mounted to tree. These are not files, so perhaps shouldn't mount.
 
+## Encryption
+- Modcrypt routine is implemented but not fully tested. Having trouble correctly generating key.
+
 # Seq Playback
 Bugs specific to the music synthesizer. There are many.
 
