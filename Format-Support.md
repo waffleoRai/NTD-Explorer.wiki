@@ -63,7 +63,7 @@ Marked with "PLT" icons.
 Can be different icons depending on what type of asset the format is used for. Includes "IMG" (image), "ICO" (icon), "SPR"(sprite/spritesheet), "TLE" (tile), "TMP" (tile map), and "TXR" (texture). A format may be used for multiple things, but the classification will try to reflect its most common usage.
 
 | Type | Common Ext | Console(s) | Subtype | BitDepth | Requires External Data | Viewable | Export | Write | Auto Detect |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Nitro Character Graphics Resource | .ncgr | NTR, TWL | SPR | 4bit, 8bit | Yes (PLT) | Yes | PNG | No | Yes |
 | Nitro Screen Resource | .nscr | NTR, TWL | TMP | 4bit, 8bit | Yes (PLT,SPR,TLE) | Yes | PNG | No | Yes |
 
