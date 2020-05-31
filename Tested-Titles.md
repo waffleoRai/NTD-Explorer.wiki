@@ -45,7 +45,7 @@ DOL hasn't been integrated into main program yet. These were tested on individua
 | TWL-VPYT-USA | USA | Nintendo | NDS | DSi test case |
 
 ## RVL
-DOL hasn't been integrated into main program yet. These were tested on individual file formats and game file system code.
+RVL hasn't been integrated into main program yet. These were tested on individual file formats and game file system code.
 
 | Game ID | Region | Publisher | Rip Format | Notes |
 | --- | --- | --- | --- | --- |
