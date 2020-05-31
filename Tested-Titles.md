@@ -18,6 +18,21 @@ DOL hasn't been integrated into main program yet. These were tested on individua
 
 ## NTR
 
+| Game ID | Region | Publisher | Rip Format | Notes |
+| --- | --- | --- | --- | --- |
+| NTR-ADAE-USA | USA | Nintendo | NDS | Tester for sseq |
+| NTR-AFFE-USA | USA | Square Enix | NDS | None |
+| NTR-AMCE-USA | USA | Nintendo | NDS | None |
+| NTR-AOSE-USA | USA | Nintendo | NDS | None |
+| NTR-APHE-USA | USA | Nintendo | NDS | Tester for sseq |
+| NTR-AZEE-USA | USA | Nintendo | NDS | None |
+| NTR-BKIE-USA | USA | Nintendo | NDS | NARC detection issues |
+| NTR-BOOE-USA | USA | Capcom | NDS | None |
+| NTR-CFIE-USA | USA | Square Enix | NDS | Issues loading main archive |
+| NTR-CPUE-USA | USA | Nintendo | NDS | None |
+| NTR-IPGE-USA | USA | Nintendo | NDS | None |
+| NTR-YFTE-USA | USA | Nintendo | NDS | SMD Tester |
+
 ## TWL
 
 ## RVL
