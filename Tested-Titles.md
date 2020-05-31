@@ -35,4 +35,13 @@ DOL hasn't been integrated into main program yet. These were tested on individua
 
 ## TWL
 
+| Game ID | Region | Publisher | Rip Format | Notes |
+| --- | --- | --- | --- | --- |
+| TWL-IRAD-NOE | NOE | Nintendo | NDS | DSi German test case |
+| TWL-IRAO-USA | USA | Nintendo | NDS | DSi test case |
+| TWL-IRBJ-JPN | JPN | Nintendo | NDS | DSi Japanese test case |
+| TWL-IRBO-USA | USA | Nintendo | NDS | None |
+| TWL-IRDO-USA | USA | Nintendo | NDS | None |
+| TWL-VPYT-USA | USA | Nintendo | NDS | DSi test case |
+
 ## RVL
