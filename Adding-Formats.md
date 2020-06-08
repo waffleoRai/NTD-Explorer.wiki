@@ -1,0 +1,1 @@
+(Guide on how to add new formats and improvements I'd like to make to make it less nasty)
