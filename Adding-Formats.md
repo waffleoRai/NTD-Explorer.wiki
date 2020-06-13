@@ -53,7 +53,15 @@ I have also included some abstract subtypes of `FileTypeDefinition` as well for 
 
 | Subclass | FileClass | Additional Interfaces/Classes |
 | ----- | ----- | ----- |
+| `waffleoRai_Containers.ArchiveDef` | ARCHIVE | DirectoryNode |
 | `waffleoRai_Executable.BincodeTypeDef` | CODELIB (Unless overridden) | BinInst |
+| `waffleoRai_Image.PaletteFileDef` | IMG_PALETTE | Palette, FileNode |
+| `waffleoRai_Image.PalettedImageDef` | N/A | Palette, FileNode |
+| `waffleoRai_Containers.SoundArchiveDef` | SOUND_ARC | N/A |
+| `waffleoRai_SeqSound.SoundSeqDef` | SOUND_SEQ | N/A |
+| `waffleoRai_Sound.SoundFileDefinition` | N/A | Sound, FileNode |
+| `waffleoRai_Sound.WaveArcDef` | SOUND_WAVEARC | Sound, FileNode |
+| `waffleoRai_soundbank.SoundbankDef` | SOUNDBANK | SynthBank, FileNode |
 
 #### TypeManager
 
