@@ -39,3 +39,16 @@ This naturally leads to a discussion of the primary three interfaces that should
 `waffleoRai_NTDExCore.filetypes.TypeManager` is an abstract class that essentially tells NTDExplorer whether a file (or stream of data) may be of a certain type, and how the backend and GUI should handle files that have been tagged as this type. This determines the type's preview panel, for example. If you just want your type to be recognized and tagged by the program, but don't need the program to generate previews do anything with the file in particular, then you don't need to write a custom subclass.
 
 `waffleoRai_Files.Converter` is what is says on the box, a type conversion interface. Selecting the general "Export..." option on a file in the tree will cause NTDExplorer to find the `TypeManager` for the tagged type (if nonnull) which in turn can provide a default `Converter` that will take the file data from the ROM, convert it, and rewrite it to disk at the specified path in the format defined by the `Converter`. For example, an audio stream format in a game would do well to provide a `Converter` that exports to a .wav file. Implementing `Converter` for a type is also optional. If there isn't really an appropriate common format to export to or your main intent is tagging the type rather than manipulating data of that type, then it is appropriate to simply return a null `Converter`.
+
+#### FileTypeDefinition
+A FileTypeDefinition must implement 6 methods:
+- `public Collection<String> getExtensions()`
+- `public String getDescription()`
+- `public FileClass getFileClass()`
+- `public int getTypeID()`
+- `public void setDescriptionString(String s)`
+- `public String getDefaultExtension()`
+
+#### TypeManager
+
+#### Converter
