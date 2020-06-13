@@ -16,4 +16,11 @@ I did write it so that it could recognize new ROM types so that additional conso
 4. If you have any suggestions for how to make this process cleaner or more efficient, feel free to let me know! It might take me a while to fix, though.
 
 ## How it Works
-Reflection. When the program is launched, the method `NTDProgramFiles.registerTypeDefinitions()` is called.
+Reflection. When the program is launched, the method `NTDProgramFiles.registerTypeDefinitions()` is called. This in turn calls methods that search the containing JAR or directory for .class files that are implementations of `NTDTypeLoader`, `NTDCompTypeLoader` (for compression definitions), or `NTDEncTypeLoader` (for encryption definitions). It then saves the type UIDs, definitions, and type managers in static maps.
+
+This mapping was initially hard-coded with a line of code being directly added to `NTDProgramFiles.registerTypeDefinitions()` and `TypeManager.buildDetectorMap()`, but that was like really stupid, man. So I finally got off my lazy butt and changed it. It's still under testing, but hopefully I'll iron out all the kinks.
+
+Now what does this mean for plugins?
+Basically, it means that custom implementations of `NTDTypeLoader`, `NTDCompTypeLoader`, or `NTDEncTypeLoader`can be loaded from external JARs placed in the ${INSTALLDIR}/plugins folder.
+
+## How to write a plugin
