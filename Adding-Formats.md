@@ -1,1 +1,7 @@
-(Guide on how to add new formats and improvements I'd like to make to make it less nasty)
+# How to Add New File Format Definitions - A Guide
+
+There are many file explorers for game images that are far superior to this little number, but one of the main reasons I decided to write my own explorer anyway was because I found myself constantly writing new parsers and packages for file formats I came across that I wanted to probe into and figured it would be kind of nice to be able to integrate them into a single nice GUI-based app instead of constantly extracting entire game file systems to local disk and whipping up little Main scripts specific to each file and compression type every time I wanted to mess with something.
+
+As part of this endeavor, I have tried to make it easy to integrate new type definitions and parsers. I'm not a terribly organized programmer, so the process is still a little messy and brimming with the artifacts of approaches I tried and abandoned, but I think I've rigged up a way to utilize external JARs as plugins and keep it from being too much of a headache. I've written up this guide so that if you want to add a format definition yourself, you know what interfaces you need to implement and how the app scans for type definitions.
+
+## Things to keep in mind
