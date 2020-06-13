@@ -12,3 +12,8 @@ I did write it so that it could recognize new ROM types so that additional conso
 2. The only security you get is what Java covers. Adding new type definitions involves implementing a few interfaces, and anyone could in theory do whatever the hell they want in their function implementations. If you didn't write the plugin yourself, add at your own risk.
 
 3. Right now, it only recognizes Java .class modules. So you'd probably have to write at least the interface implementations in Java. I also can't guarantee that your classes will be properly found if not JAR'd, so make sure you do that. Also, it's just more polite.
+
+4. If you have any suggestions for how to make this process cleaner or more efficient, feel free to let me know! It might take me a while to fix, though.
+
+## How it Works
+Reflection. When the program is launched, the method `NTDProgramFiles.registerTypeDefinitions()` is called.
