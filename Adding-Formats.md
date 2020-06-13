@@ -64,5 +64,17 @@ I have also included some abstract subtypes of `FileTypeDefinition` as well for 
 | `waffleoRai_soundbank.SoundbankDef` | SOUNDBANK | SynthBank, FileNode |
 
 #### TypeManager
+TypeManager is an abstract base class. A subclass of TypeManager must implement 5 methods:
+- `public boolean isOfType(FileNode node)`
+- `public FileTypeNode detectFileType(FileNode node)`
+- `public Converter getStandardConverter()`
+- `public List<FileAction> getFileActions()`
+- `public JPanel generatePreviewPanel(FileNode node, Component gui_parent)`
 
 #### Converter
+
+### Implementing NTDCompTypeLoader (Compression Type)
+
+### Implementing NTDEncTypeLoader (Encryption Type)
+
+## The FileNode Tree & FileNode Metadata
