@@ -27,5 +27,9 @@ Basically, it means that custom implementations of `NTDTypeLoader`, `NTDCompType
 Obviously, you will need to create an implementation of `NTDTypeLoader`, `NTDCompTypeLoader`, or `NTDEncTypeLoader` as that is what the launcher will detect and load. However, as the goal is essentially to tell the program how to read a file format, how to display a preview of the file format, and how to export the format to a more common type, we're going to have to go over a lot more than just these three interfaces to get a good idea of how to properly implement all the methods that need to be implemented.
 
 ### Implementing NTDTypeLoader (Format Type)
-An `NTDTypeLoader` implementation must have two methods:
-`getTypeManager()` and `getDefinition()`
+An `NTDTypeLoader` implementation must have two methods: `getTypeManager()` and `getDefinition()`
+This naturally leads to a discussion of the primary three interfaces that should be implemented for NTDExplorer to fully handle a file:
+
+- `FileTypeDefinition`
+- `TypeManager`
+- `Converter`
