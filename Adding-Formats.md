@@ -43,10 +43,10 @@ This naturally leads to a discussion of the primary three interfaces that should
 #### FileTypeDefinition
 A FileTypeDefinition must implement 6 methods:
 - `public int getTypeID()` - This is what returns the 31-bit GUID of the type definition. A good choice would be the magic number of the file type or perhaps a hash of the description or extension. Since it's a GUID, it must not conflict with the GUID of any other type (existing GUID table in wiki). Additionally, the highest bit must be _unset_. This bit is used to tell NTDExplorer whether the GUID belongs to a compression (set) or format (unset) definition.
-- `public String getDescription()` 
-- `public void setDescriptionString(String s)`
-- `public Collection<String> getExtensions()`
-- `public String getDefaultExtension()`
+- `public String getDescription()` - This retrieves the description displayed in the file information box in the GUI. This basically tells a user what a file of this type is. An example might be "Binary Revolution Sound Archive" or "Nitro Color Resource".
+- `public void setDescriptionString(String s)` - This method is mandated in case multilingual support is added. This is here so that the description string can be defined by an external file and set at runtime rather than being hard-coded into the definition class.
+- `public Collection<String> getExtensions()` - Get all string extensions that have been associated with this file type. In many cases, there will only be one. However, there are also a fair few cases where a single file type has been seen with different extensions depending upon who encoded it or what subtype it has. For example, the standard extension for the DS Nitro Archive is .narc, but NTR-AMCE-USA uses .carc as the extension for its LZ compressed NARCs. This method is called by NTDExplorer to use as a "hint" for what formats a file might be and what to check first. It is appropriate to return null or an empty collection. List elements should _not_ include the leading '.'. Not case sensitive, ie. "NCLR" and "nclr" are treated the same. There is no point in including "bin" in this collection, as it will be ignored.
+- `public String getDefaultExtension()` - Get what could be considered the primary single default extension string for this file type. This method is utilized for auto file-renaming in the event that the user wants the name extensions to reflect their type. This method IS case-sensitive. Return value should _not_ include the leading '.'.
 - `public FileClass getFileClass()`
 
 #### TypeManager
