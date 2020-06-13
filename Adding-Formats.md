@@ -47,7 +47,13 @@ A FileTypeDefinition must implement 6 methods:
 - `public void setDescriptionString(String s)` - This method is mandated in case multilingual support is added. This is here so that the description string can be defined by an external file and set at runtime rather than being hard-coded into the definition class.
 - `public Collection<String> getExtensions()` - Get all string extensions that have been associated with this file type. In many cases, there will only be one. However, there are also a fair few cases where a single file type has been seen with different extensions depending upon who encoded it or what subtype it has. For example, the standard extension for the DS Nitro Archive is .narc, but NTR-AMCE-USA uses .carc as the extension for its LZ compressed NARCs. This method is called by NTDExplorer to use as a "hint" for what formats a file might be and what to check first. It is appropriate to return null or an empty collection. List elements should _not_ include the leading '.'. Not case sensitive, ie. "NCLR" and "nclr" are treated the same. There is no point in including "bin" in this collection, as it will be ignored.
 - `public String getDefaultExtension()` - Get what could be considered the primary single default extension string for this file type. This method is utilized for auto file-renaming in the event that the user wants the name extensions to reflect their type. This method IS case-sensitive. Return value should _not_ include the leading '.'.
-- `public FileClass getFileClass()`
+- `public FileClass getFileClass()` - This is used to determine what _kind_ of data a file of this format would be holding. In the GUI, this is reflected by the icons that appear next to the file nodes on the explorer tree. For example, a sseq file would be of the `SOUND_SEQ`, whereas a brres file might be a `_3D_MODEL`. `waffleoRai_Files.FileClass` is itself an enum, so to see what options are available, check out the source.
+
+I have also included some abstract subtypes of `FileTypeDefinition` as well for particular kinds of files. They usually go ahead and implement `getFileClass()` as they are meant for certain kinds of formats, but require additional data processing methods instead.
+
+| Subclass | FileClass | Additional Interfaces/Classes |
+| ----- | ----- | ----- |
+| `waffleoRai_Executable.BincodeTypeDef` | CODELIB (Unless overridden) | BinInst |
 
 #### TypeManager
 
