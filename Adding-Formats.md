@@ -42,12 +42,12 @@ This naturally leads to a discussion of the primary three interfaces that should
 
 #### FileTypeDefinition
 A FileTypeDefinition must implement 6 methods:
-- `public Collection<String> getExtensions()`
-- `public String getDescription()`
-- `public FileClass getFileClass()`
-- `public int getTypeID()`
+- `public int getTypeID()` - This is what returns the 31-bit GUID of the type definition. A good choice would be the magic number of the file type or perhaps a hash of the description or extension. Since it's a GUID, it must not conflict with the GUID of any other type (existing GUID table in wiki). Additionally, the highest bit must be _unset_. This bit is used to tell NTDExplorer whether the GUID belongs to a compression (set) or format (unset) definition.
+- `public String getDescription()` 
 - `public void setDescriptionString(String s)`
+- `public Collection<String> getExtensions()`
 - `public String getDefaultExtension()`
+- `public FileClass getFileClass()`
 
 #### TypeManager
 
