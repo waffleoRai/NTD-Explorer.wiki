@@ -1,0 +1,1 @@
+(Table of type GUIDs used by NTD Explorer vanilla)
