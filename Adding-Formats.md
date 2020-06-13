@@ -23,4 +23,7 @@ This mapping was initially hard-coded with a line of code being directly added t
 Now what does this mean for plugins?
 Basically, it means that custom implementations of `NTDTypeLoader`, `NTDCompTypeLoader`, or `NTDEncTypeLoader`can be loaded from external JARs placed in the ${INSTALLDIR}/plugins folder.
 
-## How to write a plugin
+## What A Plugin Needs
+Obviously, you will need to create an implementation of `NTDTypeLoader`, `NTDCompTypeLoader`, or `NTDEncTypeLoader` as that is what the launcher will detect and load. However, as the goal is essentially to tell the program how to read a file format, how to display a preview of the file format, and how to export the format to a more common type, we're going to have to go over a lot more than just these three interfaces to get a good idea of how to properly implement all the methods that need to be implemented.
+
+### Implementing NTDTypeLoader (Format Type)
