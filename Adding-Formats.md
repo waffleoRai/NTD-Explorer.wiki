@@ -5,3 +5,10 @@ There are many file explorers for game images that are far superior to this litt
 As part of this endeavor, I have tried to make it easy to integrate new type definitions and parsers. I'm not a terribly organized programmer, so the process is still a little messy and brimming with the artifacts of approaches I tried and abandoned, but I think I've rigged up a way to utilize external JARs as plugins and keep it from being too much of a headache. I've written up this guide so that if you want to add a format definition yourself, you know what interfaces you need to implement and how the app scans for type definitions.
 
 ## Things to keep in mind
+
+1. This guide only applies to writing definitions and handlers for encryption, compression, and format types WITHIN a game file system type the application already recognizes.
+I did write it so that it could recognize new ROM types so that additional consoles could be added, but especially with the GUI integration required, it's still more hard-coded than it should be and is kind of a mess to do. I'd rather not delegate additional ROM type recognition to plugins for now.
+
+2. The only security you get is what Java covers. Adding new type definitions involves implementing a few interfaces, and anyone could in theory do whatever the hell they want in their function implementations. If you didn't write the plugin yourself, add at your own risk.
+
+3. Right now, it only recognizes Java .class modules. So you'd probably have to write at least the interface implementations in Java. I also can't guarantee that your classes will be properly found if not JAR'd, so make sure you do that. Also, it's just more polite.
