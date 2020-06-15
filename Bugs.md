@@ -41,6 +41,8 @@ Bugs specific to reading, converting, or writing specific file types.
 
 ## Conversion
 - SWD -> SF2 outputs have weird pan values for some reason.
+- SWD -> SF2 envelopes should be scaled to sound about the same with fixed SF2 shapes on export.
+- SWD -> SF2 should encode oscillators as mods.
 
 ## View
 - SDAT players are mounted to tree. These are not files, so perhaps shouldn't mount.
