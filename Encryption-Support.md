@@ -70,11 +70,13 @@ As I know more about older systems, I will add additional decryption routines. H
 
 ## Key List
 
-| NTDEx Key Name | Description | Size | SHA1 Hash |
-| --- | --- | --- | --- |
-| ntr_blowfish | DS Blowfish Key - Decrypts first 2kb of main.arm9 | 0x1048 | - |
-| twl_blowfish | DSi Blowfish Key - Decrypts first 2kb of main.arm9i | 0x1048 | - |
-| rvl_disc_common | Wii Common Disk Key - Decrypts Wii Disc Partitions | 0x10 | - |
+| NTDEx Key Name | Description | Size | SHA1 Hash | MD5Sum |
+| --- | --- | --- | --- | --- |
+| ntr_blowfish | DS Blowfish Key - Decrypts first 2kb of main.arm9 | 0x1048 | - | - |
+| twl_blowfish | DSi Blowfish Key - Decrypts first 2kb of main.arm9i | 0x1048 | - | - |
+| rvl_common | Wii Common Disk Key - Decrypts Wii Disc Partitions | 0x10 | ebeae6d2762d4d3ea160a6d8327fac9a25f8062b | 8d1a2ebcd82a3469b77facf15d9c8e50 |
+| rvl_sd_common | Wii Common SD Key - Decrypts Wii Save Data | 0x10 | 1037d880102ff021c22ba8f5df53d798cf44dd0b | ef33e224e45c8d8c35ce32d8a810b603 |
+| rvl_sd_iv | Wii Common Disk IV - Decrypts Wii Save Data | 0x10 | 25aeef2e601ede3e1617543beb2edeb08af87da8 | d9f2b2e045d22d3805a67fe0c340ccd2 |
 
 
 ## Sources
