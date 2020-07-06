@@ -66,7 +66,7 @@ The data in Wii disc partitions are encrypted via AES-128-CBC using a key found 
 
 **-- Key --**
 
-The key is called 'rvl_common' in NTDExplorer.
+The key is called `rvl_common` in NTDExplorer.
 This common key is 16 bytes (128 bits) and its hash values are as follows:
 
 ```
@@ -88,6 +88,25 @@ If `rvl_common` is present, the partition data will be decrypted to a buffer on 
 ### Wii NAND Encryption
 
 ## Nintendo 3DS
+The 3DS uses 64 AES-CTR key slots to store keys/key X-Y pairs for various operations including decrypting NAND files, save files, and game carts. Some of these keys are common to all 3DS systems (2D, 3D, Old and New), while some of them are specific to the individual console.
+These are initialized by boot9 (the 3DS ARM9 bootloader) and the firmware when the 3DS boots.
+
+### 3DS Common Keys
+The common keys can be obtained from a boot9 ROM image which can in turn be obtained from a brewed 3DS (eg. using gm9). The file accepted by NTDExplorer is just an array of the 64 keyslot structures (X, Y, Normal) with all non-common keys left zeroed. Game carts can be read using these common keys, though SD and NAND data should not be readable without the console-specific keys for the system that produced them.
+
+**-- Key --**
+
+The key is called `ctr_common` in NTDExplorer.
+A `ctr_common` file that is importable to NTDExplorer should be `0xc00` bytes in length - there are 64 (0x40) keyslots, each 0x30 bytes long (0x10 for keyX, 0x10 for keyY, and 0x10 for normal key).
+
+Hash values:
+```
+SHA-1 -- []
+MD5  -- []
+```
+I will include a simple GUI-based JAR in the repo that will generate this file from a `boot9.bin` dump from a brewed 3DS.
+
+### 3DS Console Specific Keys
 
 ## Nintendo Wii U
 
