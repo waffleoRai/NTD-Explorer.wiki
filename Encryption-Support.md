@@ -65,6 +65,8 @@ Most Wii files, both on NAND and from a Wii DVD require decryption to read fully
 The data in Wii disc partitions are encrypted via AES-128-CBC using a key found in the partition ticket that is in turn encrypted using the common Wii disc key.
 
 **-- Key --**
+
+The key is called 'rvl_common' in NTDExplorer.
 This common key is 16 bytes (128 bits) and its hash values are as follows:
 
 ```
