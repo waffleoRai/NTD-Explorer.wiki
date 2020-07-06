@@ -58,6 +58,30 @@ As such, if you are interested in disassembling DSi code sitting behind a layer 
 ### DSi Additional AES (SD Card)
 
 ## Nintendo Wii
+Wii software can either be dumped directly from discs using the CleanRip homebrew (usually), or directly from a Wii NAND image. Save files can also be dumped via homebrew or from a NAND image.
+Most Wii files, both on NAND and from a Wii DVD require decryption to read fully. The encryption keys required to simply read the data are common to all Wii consoles.
+
+### Wii Disc Encryption
+The data in Wii disc partitions are encrypted via AES-128-CBC using a key found in the partition ticket that is in turn encrypted using the common Wii disc key.
+This common key is 16 bytes (128 bits) and its hash values are as follows:
+
+```
+SHA-1 -- ebeae6d2762d4d3ea160a6d8327fac9a25f8062b
+MD5  -- 8d1a2ebcd82a3469b77facf15d9c8e50
+```
+
+This key can be dumped from a homebrewed Wii.
+
+**-- NTDExplorer Implementation --**
+
+_Wii Discs Only_
+
+Without `rvl_common`, imported Wii disc partition trees will simply have a file named `data.aes` which contains the encrypted partition data as-is from the disc image.
+If `rvl_common` is present, the partition data will be decrypted to a buffer on disc and a GameCube file tree will be created referencing this buffer file and mounted to the tree in place of `data.aes`.
+
+### Wii Save Encryption
+
+### Wii NAND Encryption
 
 ## Nintendo 3DS
 
