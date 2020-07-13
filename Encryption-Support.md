@@ -151,8 +151,18 @@ The New3DS has two additional keyslots for use in cartridge/NCCH encryption. Unt
 All three of these files are the raw X keys and should be 0x10 bytes.
 
 ### 3DS Console Specific Keys
+In addition to the keys common to all 3DS console, every 3DS console has several console-specific keys for encrypting data that is only meant to be read by that individual 3DS. These are used to encrypt the NAND and SD card.
+There are two main types of console-specific keys. The main set is derived from the OTP memory region (hard coded into a given 3DS) and used for the NAND. OTP can be dumped using gm9. The other set is derived from the movable.sed file and used to encrypt files on the SD card.
+
+**-- NTDExplorer Implementation --**
+
+_TBD_
+
+I may add support for scanning SD cards and NAND images for importable 3DS software. This would involve building console profiles from dumps of movable.sed and otp.bin and using those to read SD cards and NAND images from those consoles. Though I've already gone ahead and added the methods to generate the console keysets from otp.bin and movable.sed, fully implementing SD/NAND decryption is a low priority since plaintext files from NAND or SD cards can already be dumped directly from a brewed 3DS.
 
 ### 3DS Cartridge IDs
+
+Savegames stored on 3DS cartridges are usually encrypted and require not only 3DS common keys to decrypt, but sometimes the cartridge instance specific output of the system function getRomId(). In other words, if you want to work with a raw save, you will have to remember to dump an additional file from the cart - in gm9 these data appear to be dumped in the small <PARTID>_v<VER>-priv.bin files. Remember to nab those when you do your dumping, never know if you'll need them.
 
 ## Nintendo Wii U
 
