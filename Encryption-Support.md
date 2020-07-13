@@ -91,22 +91,45 @@ If `rvl_common` is present, the partition data will be decrypted to a buffer on 
 The 3DS uses 64 AES-CTR key slots to store keys/key X-Y pairs for various operations including decrypting NAND files, save files, and game carts. Some of these keys are common to all 3DS systems (2D, 3D, Old and New), while some of them are specific to the individual console.
 These are initialized by boot9 (the 3DS ARM9 bootloader) and the firmware when the 3DS boots.
 
-### 3DS Common Keys
-The common keys can be obtained from a boot9 ROM image which can in turn be obtained from a brewed 3DS (eg. using gm9). The file accepted by NTDExplorer is just an array of the 64 keyslot structures (X, Y, Normal) with all non-common keys left zeroed. Game carts can be read using these common keys, though SD and NAND data should not be readable without the console-specific keys for the system that produced them.
+### 3DS Common Keys - Firmware Independent
+Most of the common keys can be obtained from a boot9 ROM image which can in turn be obtained from a brewed 3DS (eg. using gm9). The file accepted by NTDExplorer is just an array of the 64 keyslot structures (X, Y, Normal) with all non-common keys left zeroed. Many game carts can be read using these common keys, though SD and NAND data should not be readable without the console-specific keys for the system that produced them.
 
 **-- Key --**
 
-The key is called `ctr_common` in NTDExplorer.
-A `ctr_common` file that is importable to NTDExplorer should be `0xc00` bytes in length - there are 64 (0x40) keyslots, each 0x30 bytes long (0x10 for keyX, 0x10 for keyY, and 0x10 for normal key).
+The key is called `ctr_common9` in NTDExplorer.
+A `ctr_common9` file that is importable to NTDExplorer should be `0xc00` bytes in length - there are 64 (0x40) keyslots, each 0x30 bytes long (0x10 for keyX, 0x10 for keyY, and 0x10 for normal key).
+`ctr_common9` only has values set for keyslots that are initialized by boot9 - anything initialized by the firmware (which is loaded by boot9 and runs afterward) is going to be zeroed out in this file, including 0x25 keyX which is required for decrypting many game carts.
 
 Hash values:
 ```
 SHA-1 -- []
 MD5  -- []
 ```
-I will include a simple GUI-based JAR in the repo that will generate this file from a `boot9.bin` dump from a brewed 3DS.
+I will add a tool to the key import menu options that generates `ctr_common9` given a boot9.bin.
+
+### 3DS Common Keys - Firmware Dependent
+As most of the common AES keys when the 3DS was first released can be pretty easily dumped off of the boot9 ROM if you know where to look, Nintendo probably decided that the 3DS could do with some beefed up security. Thus, with the release of firmware version 7, they added a new keyslot that could be used for software NCCHs (slot 0x25). Later firmware versions added two more keyslots. 
+The X key for these slots is common to all 3DS systems, but because their initialization is handled by the firmware and not the bootrom, they are a much more massive pain in the ass to derive via reverse engineering. I eventually plan to write methods that mimic the firmware key generation so that they can be derived from a boot9 ROM or firmware image like the others, but because the documentation I have is a little light on the details this will probably have to involve me digging through the firmware file for the responsible functions myself. It is known that the 0x25 X key is derived using the same function as the savegame Y key, but I can't seem to get a straight answer on what parameters are used to call this function for 0x25X - what data do I hash over, what key do I use for CMAC etc. 
+
+Therefore for now, these three keys will need to be provided as-is separately. Slots 0x18 and 0x1B are exclusive to the New3DS, so while I've allotted names for the key files, they are only as well supported as New3DS software. Slot 0x25 is very commonly used for retail carts made after 2013 or so, so it would probably be good to have.
+
+**-- Key --**
+
+Although manually entering the 16 byte value into keyslot 0x25 in your `ctr_common9` file will have the same effect, until the firmware method for deriving 0x25X has been emulated, NTDExplorer will look for this X key under `ctr_25X`.
+
+Hash values:
+```
+SHA-1 -- []
+MD5  -- []
+```
+
+The New3DS has two additional keyslots for use in cartridge/NCCH encryption. Until integrated with `ctr_common9`, these keys will be known to NTD Explorer as `ctr_18X` (SHA1: `[]`) and `ctr_1BX` (SHA1: `[]`).
+
+All three of these files are the raw X keys and should be 0x10 bytes.
 
 ### 3DS Console Specific Keys
+
+### 3DS Cartridge IDs
 
 ## Nintendo Wii U
 
