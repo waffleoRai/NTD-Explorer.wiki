@@ -24,7 +24,7 @@ The following types of files or images ARE encrypted. You will need a key for NT
 | Wii Raw Save | `rvl_sd_common`, `rvl_sd_iv` | Raw save files are encrypted using the Wii SD key. If want to import banner, need to decrypt. |
 | 3DS Game Cart NCCH | `ctr_common9`, `ctr_25X` | File systems are contained within encrypted NCCH carts on 3DS carts. Need boot9 and 25X keys to read. |
 | New3DS Game Cart NCCH | `ctr_common9`, `ctr_25X`, `ctr_18X`, `ctr_1BX` | Same story as w/ standard 3DS carts, but with two new keyslots. |
-| 3DS Cartridge Savegame | `ctr_common9`, [ctr_cartromid] | Savedata on 3DS gamecarts are also encrypted because Nintendo hates you. |
+| 3DS Cartridge Savegame | `ctr_common9`, [ctr_cartromid] | Savedata on 3DS gamecarts are also encrypted because Nintendo hates you. If the savefile dump is raw, requires an ID number that's hardcoded into the cartridge and has to be dumped along with the other cart data.|
 
 ## Nintendo DS/DSi
 NDS/DSi ROM images can be dumped either via hardmod for the ECE competent (ie. not me) or via a homebrewed 3DS using gm9. Resulting images are mostly plaintext, and if one was only interested in mining the filesystem for assets, DS/DSi encryption is probably a nonissue.
