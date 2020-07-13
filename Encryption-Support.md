@@ -142,11 +142,11 @@ Although manually entering the 16 byte value into keyslot 0x25 in your `ctr_comm
 
 Hash values:
 ```
-SHA-1 -- []
-MD5  -- []
+SHA-1 -- 4231f2b435ec7a456c0acc5fafcd4cb949f83bc0
+MD5  -- 817fd1bffba60f79cf8cdf19caf28923
 ```
 
-The New3DS has two additional keyslots for use in cartridge/NCCH encryption. Until integrated with `ctr_common9`, these keys will be known to NTD Explorer as `ctr_18X` (SHA1: `[]`) and `ctr_1BX` (SHA1: `[]`).
+The New3DS has two additional keyslots for use in cartridge/NCCH encryption. Until integrated with `ctr_common9`, these keys will be known to NTD Explorer as `ctr_18X` (SHA1: `fbeaa933dc7d4997463e8973ad1867c0b245e0bd`) and `ctr_1BX` (SHA1: `1e96be527ac64e6f6929b38760b1a4873d051b96`).
 
 All three of these files are the raw X keys and should be 0x10 bytes.
 
