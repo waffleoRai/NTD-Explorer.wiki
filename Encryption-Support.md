@@ -3,6 +3,29 @@ Here is the list of keys that NTDExplorer currently recognizes (though some are 
 
 The keys are NOT included with the Java package. You must obtain each key yourself, by dumping from a console you legally own, and load the data into the Explorer.
 
+## What Do I Need For...
+Here's the TL;DR rundown for which keys you would need to look at what kinds of files or images.
+
+The following types of images are not encrypted (in any standard manner) - you need no keys to pop them open in NTDExplorer and look at their files.
+- PS1 Disc Images
+- GameCube Disc Images
+- NDS/DSi Cartridges
+- Wii Disc Partition Tree (But not contents of partitions)
+- 3DS Cartridge External NCSD (But contained NCCH's are almost always encrypted)
+
+The following types of files or images ARE encrypted. You will need a key for NTDExplorer to read their filesystems, files, or other data.
+
+| Image File/Type | Required Key(s) | Description |
+| --- | --- | --- |
+| NDS/DSi ARM9 Main | `ntr_blowfish` | Beginning of NDS ARM9 main executable is usually blowfish encrypted. If you want to disassemble, will have to account for that. |
+| DSi ARM9 Main | `twl_blowfish` | Beginning of NDS ARM9 main executable is usually blowfish encrypted. If you want to disassemble, will have to account for that. |
+| DSi ARM9i Main | `twl_common` | Large section of DSi ARM9i main also usually has a layer of modcrypt. |
+| Wii Disc Partition | `rvl_common` | Need common Wii key to actually read file systems/files of disc partitions. |
+| Wii Raw Save | `rvl_sd_common`, `rvl_sd_iv` | Raw save files are encrypted using the Wii SD key. If want to import banner, need to decrypt. |
+| 3DS Game Cart NCCH | `ctr_common9`, `ctr_25X` | File systems are contained within encrypted NCCH carts on 3DS carts. Need boot9 and 25X keys to read. |
+| New3DS Game Cart NCCH | `ctr_common9`, `ctr_25X`, `ctr_18X`, `ctr_1BX` | Same story as w/ standard 3DS carts, but with two new keyslots. |
+| 3DS Cartridge Savegame | `ctr_common9`, [ctr_cartromid] | Savedata on 3DS gamecarts are also encrypted because Nintendo hates you. |
+
 ## Nintendo DS/DSi
 NDS/DSi ROM images can be dumped either via hardmod for the ECE competent (ie. not me) or via a homebrewed 3DS using gm9. Resulting images are mostly plaintext, and if one was only interested in mining the filesystem for assets, DS/DSi encryption is probably a nonissue.
 The most common regions to be encrypted on a DS/DSi ROM are parts or all of the ARM9, ARM9i, and sometimes ARM7i executables. If you wanted to disassemble the game code or boot routine, then this could be an issue.
