@@ -125,8 +125,8 @@ A `ctr_common9` file that is importable to NTDExplorer should be `0xc00` bytes i
 
 Hash values:
 ```
-SHA-1 -- []
-MD5  -- []
+SHA-1 -- 214a27108f924938b3b5c97afba147b806dfceac
+MD5  -- 7dd88cb8a266bb013187ba5a5d7df9c2
 ```
 I will add a tool to the key import menu options that generates `ctr_common9` given a boot9.bin.
 
