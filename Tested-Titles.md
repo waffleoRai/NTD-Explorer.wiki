@@ -16,10 +16,10 @@ PSX hasn't been integrated into the main program yet, but I already have a lot o
 | --- | --- | --- | --- | --- |
 | DOL-GALE-USA | USA | Nintendo | GCM | None |
 | DOL-GC6E-USA | USA | Nintendo | GCM | None |
-| DOL-GEZE-USA | USA | Nintendo | GCM | None |
+| DOL-GEZE-USA | USA | SEGA | GCM | None |
 | DOL-GKYE-USA | USA | Nintendo | GCM | None |
 | DOL-GLME-USA | USA | Nintendo | GCM | None |
-| DOL-GM2E-USA | USA | Nintendo | GCM | None |
+| DOL-GM2E-USA | USA | SEGA | GCM | None |
 | DOL-GM4E-USA | USA | Nintendo | GCM | None |
 | DOL-GMPE-USA | USA | Nintendo | GCM | None |
 | DOL-GPAE-USA | USA | Nintendo | GCM | None |
@@ -58,7 +58,7 @@ PSX hasn't been integrated into the main program yet, but I already have a lot o
 
 | Game ID | Region | Publisher | Rip Format | Notes |
 | --- | --- | --- | --- | --- |
-| RVL-RC3E-USA | USA | Nintendo | Raw (WII) | Perfect in every way |
+| RVL-RC3E-USA | USA | Ubisoft | Raw (WII) | Perfect in every way |
 | RVL-RM8E-USA | USA | Nintendo | Raw (WII) | None |
 | RVL-RMGE-USA | USA | Nintendo | Raw (WII) | None |
 | RVL-RPBE-USZ | USA | Nintendo | Raw (WII) | None |
