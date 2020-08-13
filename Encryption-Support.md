@@ -12,6 +12,7 @@ The following types of images are not encrypted (in any standard manner) - you n
 - NDS/DSi Cartridges
 - Wii Disc Partition Tree (But not contents of partitions)
 - 3DS Cartridge External NCSD (But contained NCCH's are almost always encrypted)
+- Switch Cartridge Container (But contained NCAs are almost always encrypted)
 
 The following types of files or images ARE encrypted. You will need a key for NTDExplorer to read their filesystems, files, or other data.
 
@@ -26,6 +27,8 @@ The following types of files or images ARE encrypted. You will need a key for NT
 | New3DS Game Cart NCCH | `ctr_common9`, `ctr_25X`, `ctr_18X`, `ctr_1BX` | Same story as w/ standard 3DS carts, but with two new keyslots. |
 | 3DS Cartridge Savegame | `ctr_common9`, [ctr_cartromid] | Savedata on 3DS gamecarts are also encrypted because Nintendo hates you. If the savefile dump is raw, requires an ID number that's hardcoded into the cartridge and has to be dumped along with the other cart data.|
 | Wii U Disc Image | `wup_common` | Common Wii U disc key is needed to derive GM partition keys. |
+| Switch Cart Image | `hac_common`, (`hac_title`) | NCA header key and table of common keys needed to decrypt NCA contents. Sometimes a title key is needed for an NCA, but for some reason the goods on cart images tend not to use title specific keys. |
+| Switch Patch (NSP) | `hac_common`, (`hac_title`) | Same as cart image (this applies to any NCA container) |
 
 ## Nintendo DS/DSi
 NDS/DSi ROM images can be dumped either via hardmod for the ECE competent (ie. not me) or via a homebrewed 3DS using gm9. Resulting images are mostly plaintext, and if one was only interested in mining the filesystem for assets, DS/DSi encryption is probably a nonissue.
