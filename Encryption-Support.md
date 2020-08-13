@@ -165,6 +165,30 @@ I may add support for scanning SD cards and NAND images for importable 3DS softw
 Savegames stored on 3DS cartridges are usually encrypted and require not only 3DS common keys to decrypt, but sometimes the cartridge instance specific output of the system function getRomId(). In other words, if you want to work with a raw save, you will have to remember to dump an additional file from the cart - in gm9 these data appear to be dumped in the small <PARTID>_v<VER>-priv.bin files. Remember to nab those when you do your dumping, never know if you'll need them.
 
 ## Nintendo Wii U
+Only two keys appear to be required to read the system info and game data partitions on Wii U discs (WUD images): the disc common key and the game specific key. I don't know at this point where these come from on the Wii U since the homebrew dumper I use automatically dumps these keys with the WUD and fan documentation for the Wii U is lacking compared to other consoles (not surprisingly).
+I haven't figured out how to read the update partitions yet, so maybe those have other keys.
+
+### Wii U Disc Encryption
+Like Wii discs, Wii U discs are separated into partitions, most of which are AES-CBC encrypted. The partition table and the SI partition are encrypted with the game key. The SI (probably "System Info") partition contains the tickets and certificates for all game data (GM) partitions. There are also usually a couple of other partitions, probably updates. 
+
+**-- Key --**
+
+The key is called `wup_common` in NTDExplorer.
+This common key is 16 bytes (128 bits) and its hash values are as follows:
+
+```
+SHA-1 -- 6a0b87fc98b306ae3366f0e0a88d0b06a2813313
+MD5  -- a243bc56da48bd4eb55c726ecd758d49
+```
+
+If you use the WUD dumper homebrew application, it will dump the disc image in (usually) 12 2GB parts along with the common and game keys. Import common.key from any dump (it's common, so it's the same for any disc) into NTDExplorer and it will register this as `wup_common`.
+
+**-- NTDExplorer Implementation --**
+
+_Wii U Discs Only_
+
+The WUD importer will user to browse for the game key before attempting to load the WUD. Upon failure to provide the game key, the importer will simply exit without importing. The game key is needed to read the partition table, so if it isn't present, then nothing can be read from the disc.
+If the game key is provided, but `wup_common` is not registered with NTDExplorer, the imported tree will consist of the decrypted SI partition with the other partitions being "[PARTNAME].aes" file nodes.
 
 ## Nintendo Switch
 
