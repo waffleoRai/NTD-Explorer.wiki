@@ -195,6 +195,8 @@ The WUD importer will user to browse for the game key before attempting to load 
 If the game key is provided, but `wup_common` is not registered with NTDExplorer, the imported tree will consist of the decrypted SI partition with the other partitions being "[PARTNAME].aes" file nodes.
 
 ## Nintendo Switch
+The Switch, like the 3DS, has a battery of keys and key tables for various specific functions. In order to read NCAs (containers within cartridge images or patches that contain the actual data of interest, akin to the 3DS's NCCHs), NTDExplorer uses the NCA header key (256-bit, used to read NCA headers), the title KEK keytable (used for to derive keys for partitions that were encrypted with a title key) and the Key Area keytable (used to decrypt partition keys that are stored in the NCA header). 
+If you have used something like lockpick_rcm to dump your Switch keys, you probably have two text files: prod.keys (which includes common and console specific keys) and title.keys (which includes title keys stored on your console). NTDExplorer can generate its `hac_common` and `hac_title` from these files. It only reads the keys it needs at this time, so console specific keys will not be imported.
 
 ## What about other consoles?
 As I know more about older systems, I will add additional decryption routines. However, encryption is far less common in older consoles. Though encrypted files and regions can certainly pop up in individual games, disc/cart/BIOS encryption isn't generally standard. That is, if you have a dumped game image, the version you have is probably either already plaintext or simply compressed and doesn't require a key from the system.
